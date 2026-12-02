@@ -151,7 +151,7 @@ export const MORE_WORK: MoreWorkItem[] = [
     id: 'cgbio',
     title: 'CGBIO × UI Syringe Particle Vision',
     result:
-      'Led a 3-person computer vision team training a YOLO/PyTorch detector on 100+ manually annotated syringe images for robotic manipulation.',
+      'Built a YOLO/PyTorch detector on 100+ manually annotated syringe images with a 3-person computer vision team for robotic manipulation.',
     tracks: ['Systems & AI'],
     tags: ['PyTorch', 'YOLO', 'Computer Vision'],
   },
