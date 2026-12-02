@@ -1,5 +1,12 @@
-import { type MouseEvent, useMemo, useState } from 'react';
-import { motion, useMotionValue, useReducedMotion, useSpring } from 'framer-motion';
+import { type MouseEvent, useCallback, useMemo, useRef, useState } from 'react';
+import {
+  motion,
+  useAnimationFrame,
+  useMotionValue,
+  useReducedMotion,
+  useSpring,
+  useTransform,
+} from 'framer-motion';
 
 function mulberry32(seed: number) {
   let a = seed >>> 0;
@@ -22,43 +29,82 @@ const VIEW_H = 228;
 export function WaveformVisual() {
   const prefersReducedMotion = useReducedMotion();
   const [hovering, setHovering] = useState(false);
+  const hoveringRef = useRef(false);
 
   const probeXRaw = useMotionValue(LABEL_W + 120);
   const probeX = useSpring(probeXRaw, { stiffness: 450, damping: 38 });
+  const scrollOffset = useMotionValue(0);
+  const negScrollX = useTransform(scrollOffset, (v) => -v);
+
+  const [probed, setProbed] = useState<{ cycle: number; clk: 0 | 1 }>({ cycle: 0, clk: 1 });
+  const probedRef = useRef(probed);
 
   const { laneA, laneB, accVals, validBits } = useMemo(() => {
     const rng = mulberry32(202604);
-    const hex2 = () =>
-      Math.floor(rng() * 256)
-        .toString(16)
-        .toUpperCase()
-        .padStart(2, '0');
-    const hex8 = () =>
-      Math.floor(rng() * 0xffff)
-        .toString(16)
-        .toUpperCase()
-        .padStart(4, '0');
-
     const a: string[] = [];
     const b: string[] = [];
     const acc: string[] = [];
     const v: boolean[] = [];
 
+    let runningAcc = 0x01a4;
     for (let i = 0; i < CYCLES; i++) {
       const isValid = i !== 4 && i !== 9;
       v.push(isValid);
-      a.push(isValid ? `0x${hex2()}` : '0x00');
-      b.push(isValid ? `0x${hex2()}` : '0x00');
-      acc.push(`0x0000${hex8()}`);
+      if (isValid) {
+        const va = Math.floor(rng() * 220) + 16;
+        const vb = Math.floor(rng() * 220) + 16;
+        a.push(`0x${va.toString(16).toUpperCase().padStart(2, '0')}`);
+        b.push(`0x${vb.toString(16).toUpperCase().padStart(2, '0')}`);
+        runningAcc = (runningAcc + ((va * vb) & 0xffff)) >>> 0;
+      } else {
+        a.push('0x00');
+        b.push('0x00');
+      }
+      acc.push(`0x${runningAcc.toString(16).toUpperCase().padStart(8, '0')}`);
     }
     return { laneA: a, laneB: b, accVals: acc, validBits: v };
   }, []);
+
+  const syncProbedSample = useCallback((cursorX: number, offset: number) => {
+    const rel = cursorX - LABEL_W + offset;
+    const patternPos = ((rel % PATTERN_W) + PATTERN_W) % PATTERN_W;
+    const cycle = Math.floor(patternPos / CYCLE_W) % CYCLES;
+    const clk: 0 | 1 = patternPos % CYCLE_W < CYCLE_W / 2 ? 1 : 0;
+
+    if (probedRef.current.cycle !== cycle || probedRef.current.clk !== clk) {
+      const next = { cycle, clk };
+      probedRef.current = next;
+      setProbed(next);
+    }
+  }, []);
+
+  useAnimationFrame((_, delta) => {
+    if (!prefersReducedMotion) {
+      const nextOffset = (scrollOffset.get() + (delta * PATTERN_W) / 14000) % PATTERN_W;
+      scrollOffset.set(nextOffset);
+    }
+    if (hoveringRef.current) {
+      syncProbedSample(probeXRaw.get(), scrollOffset.get());
+    }
+  });
+
+  const handleMouseEnter = () => {
+    hoveringRef.current = true;
+    setHovering(true);
+    syncProbedSample(probeXRaw.get(), scrollOffset.get());
+  };
+
+  const handleMouseLeave = () => {
+    hoveringRef.current = false;
+    setHovering(false);
+  };
 
   const handleMouseMove = (event: MouseEvent<SVGSVGElement>) => {
     const rect = event.currentTarget.getBoundingClientRect();
     const relX = ((event.clientX - rect.left) / rect.width) * VIEW_W;
     const clamped = Math.max(LABEL_W + 4, Math.min(VIEW_W - 4, relX));
     probeXRaw.set(clamped);
+    syncProbedSample(clamped, scrollOffset.get());
   };
 
   const renderBusRow = (
@@ -81,9 +127,9 @@ export function WaveformVisual() {
           <path d={d} fill="none" stroke="currentColor" strokeWidth="1.2" className={strokeClass} />
           <text
             x={x0 + CYCLE_W / 2}
-            y={yMid + 3.5}
+            y={yMid + 3}
             textAnchor="middle"
-            className={`font-mono text-[8.5px] ${textClass}`}
+            className={`font-mono text-[7.5px] ${textClass}`}
             fill="currentColor"
           >
             {val}
@@ -125,16 +171,15 @@ export function WaveformVisual() {
   };
 
   const signalRows = [
-    { name: 'clk', y: 24 },
-    { name: 'valid', y: 62 },
-    { name: 'lane_a[7:0]', y: 100 },
-    { name: 'lane_b[7:0]', y: 138 },
-    { name: 'acc[31:0]', y: 176 },
+    { name: 'clk', y: 24, midY: 33 },
+    { name: 'valid', y: 62, midY: 71 },
+    { name: 'lane_a[7:0]', y: 100, midY: 110 },
+    { name: 'lane_b[7:0]', y: 138, midY: 148 },
+    { name: 'acc[31:0]', y: 176, midY: 186 },
   ];
 
   const renderCycleBlock = (offsetX: number) => (
     <g transform={`translate(${offsetX}, 0)`}>
-      {/* Subtle vertical cycle grid lines */}
       {Array.from({ length: CYCLES }).map((_, i) => (
         <line
           key={`grid-${i}`}
@@ -156,13 +201,15 @@ export function WaveformVisual() {
     </g>
   );
 
+  const isProbedValid = validBits[probed.cycle];
+
   return (
     <div className="rounded-xl border border-line bg-surface p-4">
       <svg
         viewBox={`0 0 ${VIEW_W} ${VIEW_H}`}
-        className="w-full select-none overflow-hidden"
-        onMouseEnter={() => setHovering(true)}
-        onMouseLeave={() => setHovering(false)}
+        className="w-full cursor-crosshair select-none overflow-hidden"
+        onMouseEnter={handleMouseEnter}
+        onMouseLeave={handleMouseLeave}
         onMouseMove={handleMouseMove}
         role="img"
         aria-label="Stylised digital timing diagram for the FlexMAC two-lane INT8 datapath"
@@ -173,7 +220,6 @@ export function WaveformVisual() {
           </clipPath>
         </defs>
 
-        {/* Horizontal row dividers */}
         {signalRows.map((row) => (
           <line
             key={`h-${row.name}`}
@@ -187,36 +233,44 @@ export function WaveformVisual() {
           />
         ))}
 
-        {/* Scrolling waveform strip clipped to signal region */}
         <g clipPath="url(#wave-clip)">
-          <motion.g
-            animate={prefersReducedMotion ? undefined : { x: [0, -PATTERN_W] }}
-            transition={
-              prefersReducedMotion
-                ? undefined
-                : { duration: 14, repeat: Infinity, ease: 'linear' }
-            }
-          >
+          <motion.g style={{ x: negScrollX }}>
             {renderCycleBlock(LABEL_W)}
             {renderCycleBlock(LABEL_W + PATTERN_W)}
           </motion.g>
 
-          {/* Interactive probe line */}
           {hovering && (
-            <motion.line
-              x1={probeX}
-              x2={probeX}
-              y1={12}
-              y2={212}
-              stroke="currentColor"
-              strokeWidth="1.25"
-              strokeDasharray="3 3"
-              className="text-accent"
-            />
+            <g>
+              <motion.line
+                x1={probeX}
+                x2={probeX}
+                y1={12}
+                y2={212}
+                stroke="currentColor"
+                strokeWidth="1.25"
+                strokeDasharray="3 3"
+                className="text-accent"
+              />
+              {signalRows.map((row) => (
+                <motion.circle
+                  key={`dot-${row.name}`}
+                  cx={probeX}
+                  cy={row.midY}
+                  r="2.6"
+                  fill="currentColor"
+                  className={
+                    row.name === 'valid'
+                      ? isProbedValid
+                        ? 'text-ok'
+                        : 'text-muted'
+                      : 'text-accent'
+                  }
+                />
+              ))}
+            </g>
           )}
         </g>
 
-        {/* Fixed signal label column */}
         <rect x={0} y={0} width={LABEL_W} height={VIEW_H} className="fill-surface" />
         <line
           x1={LABEL_W}
@@ -241,9 +295,35 @@ export function WaveformVisual() {
         ))}
       </svg>
 
-      <div className="mt-2.5 flex items-center justify-between text-[11px] text-muted">
-        <span>FlexMAC two-lane INT8 datapath (stylised)</span>
-        <span className="font-mono">Hover to probe</span>
+      {/* Fixed-height footer to avoid layout shift between idle and probe readout */}
+      <div className="mt-2.5 flex min-h-[20px] flex-wrap items-center justify-between gap-2 text-[11px] text-muted">
+        {hovering ? (
+          <div className="flex w-full flex-wrap items-center justify-between gap-x-3 gap-y-1 font-mono text-[10.5px]">
+            <span>
+              clk=<span className="text-fg">{probed.clk}</span>
+            </span>
+            <span>
+              valid=
+              <span className={isProbedValid ? 'text-ok' : 'text-muted'}>
+                {isProbedValid ? '1' : '0'}
+              </span>
+            </span>
+            <span>
+              a=<span className="text-fg">{laneA[probed.cycle]}</span>
+            </span>
+            <span>
+              b=<span className="text-fg">{laneB[probed.cycle]}</span>
+            </span>
+            <span>
+              acc=<span className="text-accent">{accVals[probed.cycle]}</span>
+            </span>
+          </div>
+        ) : (
+          <>
+            <span>FlexMAC two-lane INT8 datapath (stylised)</span>
+            <span className="font-mono">Hover to probe</span>
+          </>
+        )}
       </div>
     </div>
   );
