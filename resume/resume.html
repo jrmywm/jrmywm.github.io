@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Jeremy Wijanarko Mulyono - Resume</title>
+    <style>
+      @page {
+        size: A4;
+        margin: 12mm 13mm;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        padding: 0;
+        font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+        font-size: 9.2pt;
+        line-height: 1.35;
+        color: #111827;
+      }
+      header {
+        margin-bottom: 8px;
+      }
+      h1 {
+        margin: 0;
+        font-size: 16pt;
+        font-weight: 700;
+        letter-spacing: 0.02em;
+        text-transform: uppercase;
+      }
+      .contact {
+        margin-top: 2px;
+        font-size: 8.8pt;
+        color: #374151;
+      }
+      .contact a {
+        color: #111827;
+        text-decoration: none;
+      }
+      .summary {
+        margin-top: 5px;
+        font-size: 9pt;
+        color: #1f2937;
+      }
+      h2 {
+        margin: 10px 0 5px 0;
+        padding-bottom: 2px;
+        border-bottom: 1.2px solid #111827;
+        font-size: 9.8pt;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+      }
+      .entry {
+        margin-bottom: 6px;
+        break-inside: avoid;
+      }
+      .row {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 8px;
+      }
+      .org {
+        font-weight: 700;
+        font-size: 9.3pt;
+      }
+      .role {
+        font-style: italic;
+        font-size: 9pt;
+        color: #1f2937;
+      }
+      .meta {
+        font-size: 8.5pt;
+        color: #374151;
+        white-space: nowrap;
+      }
+      ul {
+        margin: 2px 0 0 15px;
+        padding: 0;
+      }
+      li {
+        margin-bottom: 1.5px;
+      }
+      .skills-list {
+        margin: 2px 0 0 15px;
+      }
+      .skills-list li {
+        margin-bottom: 2px;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>JEREMY WIJANARKO MULYONO</h1>
+      <div class="contact">
+        +6281219484713 | Jeremywmul@gmail.com | <a href="https://github.com/jrmywm">https://github.com/jrmywm</a>
+      </div>
+      <div class="summary">
+        Computer Engineering undergraduate at Universitas Indonesia (GPA: 3.69/4.00) with experience across software engineering, cybersecurity, machine learning evaluation, distributed systems, and RTL hardware verification. Proficient in Python, C/C++, TypeScript, and Verilog/SystemVerilog, focused on building reliable, well-tested engineering systems.
+      </div>
+    </header>
+
+    <section>
+      <h2>Education</h2>
+      <div class="entry">
+        <div class="row">
+          <span class="org">Universitas Indonesia | Bachelor of Computer Engineering</span>
+          <span class="meta">Aug 2023 - June 2027 Expected | GPA: 3.69/4.00</span>
+        </div>
+        <ul>
+          <li><strong>Teaching Assistant:</strong> Physics: Mechanics &amp; Heat; Data Analytics Fundamentals; Fundamentals of Electronic Circuits.</li>
+          <li><strong>Relevant Coursework:</strong> Digital Logic Design, Computer Architecture, Electronic Circuits, Data Structures and Algorithms, Machine Learning and Artificial Intelligence.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>Experience</h2>
+
+      <div class="entry">
+        <div class="row">
+          <span class="org">Unixecure <span class="role">| Cybersecurity Intern (TEEP Program)</span></span>
+          <span class="meta">Jun 2026 - Present</span>
+        </div>
+        <ul>
+          <li>Executed <strong>23 functional and UI test cases</strong> for the HEIS platform, validating feature behavior, calculation accuracy, usability, and content consistency while documenting defects and edge cases.</li>
+          <li>Deployed and configured security monitoring and log-analysis infrastructure using <strong>Wazuh, Elasticsearch, and ElastAlert</strong>, supporting centralized telemetry collection and automated detection.</li>
+          <li>Analyzed large volumes of security logs and system telemetry to identify anomalous behavior, attack patterns, and potential security events.</li>
+          <li>Conducted <strong>adversary emulation and automated security testing</strong> using Atomic Red Team and MITRE Caldera to evaluate detection capabilities against simulated attack techniques.</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="row">
+          <span class="org">National Taiwan University of Science and Technology (NTUST) <span class="role">| Research Intern, BMW Lab</span></span>
+          <span class="meta">Jan 2026 - Jun 2026</span>
+        </div>
+        <ul>
+          <li>Designed and developed an <strong>end-to-end network telemetry analysis pipeline</strong> for O-RAN simulations, transforming packet-level and system logs into structured, analysis-ready data.</li>
+          <li>Engineered preprocessing and filtering workflows to process large volumes of network telemetry for automated analysis.</li>
+          <li>Integrated a <strong>locally deployed LLM</strong> to identify anomalous patterns and generate contextual interpretations of network behavior while keeping sensitive telemetry on-device.</li>
+          <li>Built a <strong>Python-based QA workflow</strong> using structured test cases to evaluate model outputs, identify unsupported conclusions, and compare performance across simulated scenarios.</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="row">
+          <span class="org">Bank Central Asia <span class="role">| IT Security Group Intern</span></span>
+          <span class="meta">Jun 2025 - Aug 2025</span>
+        </div>
+        <ul>
+          <li>Automated internal error-logging workflows using Microsoft Power Automate, reducing manual handling and improving consistency of operational records.</li>
+          <li>Developed an internal identity administration application using <strong>TypeScript, React, and Node.js</strong>, implementing frontend and backend functionality.</li>
+          <li>Built <strong>Power BI dashboards</strong> to visualize operational data and monitored SIEM security alerts to support security operations and system integrity.</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="row">
+          <span class="org">Knowledge Catalyst <span class="role">| Software Development Intern</span></span>
+          <span class="meta">Nov 2024 - Feb 2025</span>
+        </div>
+        <ul>
+          <li>Developed Python backend components for an AI-enabled medical platform, translating document-processing requirements into automated <strong>RAG and OCR workflows</strong>.</li>
+          <li>Built a RAG pipeline integrating document retrieval with LLM-based generation to produce context-grounded responses from medical documents, alongside an OCR certificate extraction pipeline.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>Projects</h2>
+
+      <div class="entry">
+        <div class="row">
+          <span class="org">FlexMAC: Precision-Configurable Arithmetic for Quantized AI <span class="role">| Verilog, Yosys, OpenSTA, SKY130, Python</span></span>
+          <span class="meta">2026</span>
+        </div>
+        <ul>
+          <li>Implemented and verified adaptive INT4/INT8 and parallel two-lane INT8 inference datapaths in Verilog against a Python oracle, passing <strong>131,072 exhaustive product vectors</strong> and 172 framed stream tests.</li>
+          <li>Mapped designs to SKY130 HD standard cells with Yosys and OpenSTA across 359 calibration images, proving two-lane INT8 outperformed the adaptive engine on both area (<strong>30,006 vs 167,946 um^2</strong>) and latency (<strong>5.22 vs 6.95 us</strong>), and reduced latency further to <strong>4.448 us (-14.8%)</strong> via score-pipeline separation.</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="row">
+          <span class="org">SoCShield: Formally Verified Hardware Firewall on RISC-V <span class="role">| SystemVerilog, PicoRV32, SymbiYosys, Yosys</span></span>
+          <span class="meta">2026</span>
+        </div>
+        <ul>
+          <li>Built a SystemVerilog hardware memory firewall on the sole memory path of an untrusted DMA-like peripheral integrated with a <strong>PicoRV32 RV32I CPU</strong> and shared SRAM arbitration, enforcing 4 address regions.</li>
+          <li>Compared stop-and-program vs inactive shadow-bank permission updates and verified safety assertions with <strong>SymbiYosys formal proofs</strong>, VCD handshake auditing, and 4 fault-injected RTL mutations.</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="row">
+          <span class="org">EvalForge: LLM Evaluation &amp; Release Assurance Platform <span class="role">| Python 3.13, FastAPI, React 19, Pydantic, SQLite</span></span>
+          <span class="meta">2026</span>
+        </div>
+        <ul>
+          <li>Built an LLM evaluation and release-gating workbench backed by <strong>150+ automated tests</strong> and <strong>6 immutable offline replay artifacts</strong> across a versioned 20-case dataset.</li>
+          <li>Designed explicit quality gates that blocked a candidate despite improving field accuracy from <strong>90.0% to 96.7%</strong>, identifying 2 newly failing critical cases concealed by aggregate metrics.</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="row">
+          <span class="org">NetPro: Multi-Service Network Monitoring Platform <span class="role">| C, Kafka, Distributed Systems, Networking</span></span>
+          <span class="meta">2026</span>
+        </div>
+        <ul>
+          <li>Led a <strong>5-member engineering team</strong> integrating a six-component distributed telemetry pipeline from packet processing and Kafka event delivery to backend analysis and visualization.</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="row">
+          <span class="org">Pipeline Audit: CI/CD SAST Scanner <span class="role">| Python, YAML, SARIF</span></span>
+          <span class="meta">2026</span>
+        </div>
+        <ul>
+          <li>Built a static analysis (SAST) scanner with 8 built-in rules and an externalized YAML rules engine for GitHub Actions workflows and Dockerfiles, exporting Markdown, JSON, and SARIF 2.1.0 reports.</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="row">
+          <span class="org">CGBIO - Universitas Indonesia: Computer Vision Collaboration <span class="role">| PyTorch, YOLO, OpenCV</span></span>
+          <span class="meta">2025</span>
+        </div>
+        <ul>
+          <li>Led a <strong>3-person computer vision team</strong> curating 100+ manually annotated syringe images and training an end-to-end YOLO/PyTorch particle-detection pipeline for robotic manipulation.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>Core Skills</h2>
+      <ul class="skills-list">
+        <li><strong>Programming &amp; Hardware:</strong> Python, C, C++, Java, JavaScript, TypeScript, Go, Rust, MATLAB, Verilog, SystemVerilog, VHDL.</li>
+        <li><strong>Machine Learning &amp; AI:</strong> Model evaluation, LLM evaluation, computer vision, object detection, anomaly detection; PyTorch, TensorFlow, scikit-learn, YOLO, OpenCV, Hugging Face.</li>
+        <li><strong>Systems, EDA &amp; Backend:</strong> Linux, Git, Docker, Kubernetes, FastAPI, React, REST APIs, Kafka, PostgreSQL, SQLite, Yosys, OpenSTA, SymbiYosys.</li>
+        <li><strong>Security &amp; Data:</strong> Wazuh, Elasticsearch, ElastAlert, MITRE Caldera, Atomic Red Team, Wireshark, SIEM, SAST/SARIF, RAG, OCR, LangChain, Power BI.</li>
+        <li><strong>Languages:</strong> Indonesian (Native), English (TOEFL ITP 667), German (C1).</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Leadership &amp; Activities</h2>
+      <ul class="skills-list">
+        <li><strong>KMKI Aachen: Coordinator (2020 - 2022)</strong> - Led an 8-member team coordinating community events with KHG and KAAD.</li>
+        <li><strong>PPI Aachen: Education &amp; Research (2021 - 2022)</strong> - Collaborated in a 3-member team to plan and deliver 4 educational seminars and webinars.</li>
+        <li><strong>KMKI Nord: Seminar Coordinator (2022)</strong> - Coordinated a 12-member organizing team for a three-day seminar for 45 participants across Northern Germany.</li>
+      </ul>
+    </section>
+  </body>
+</html>
