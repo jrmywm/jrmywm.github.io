@@ -217,7 +217,7 @@ export function FirewallFlow() {
             className={mode === 'stop' ? 'text-warn' : 'text-accent'}
             initial={{ cx: 166, cy: 37, opacity: 1 }}
             animate={{ cx: [166, 278, 278], cy: [37, 37, 74], opacity: [0.9, 1, 0] }}
-            transition={{ duration: 0.85, ease: 'easeInOut' }}
+            transition={{ duration: 0.85, times: [0, 0.75, 1], ease: 'linear' }}
           />
         )}
 
@@ -408,11 +408,11 @@ export function FirewallFlow() {
                     r="4.5"
                     initial={{ cx: 166, cy: 128, opacity: 1 }}
                     animate={{
-                      cx: [166, 279, 394, 468],
-                      cy: [128, 128, targetY, targetY],
-                      opacity: [1, 1, 1, 0],
+                      cx: [166, 228, 330, 394, 468],
+                      cy: [128, 128, 128, targetY, targetY],
+                      opacity: [1, 1, 1, 1, 0],
                     }}
-                    transition={{ duration: 1.45, times: [0, 0.42, 0.8, 1], ease: 'easeOut' }}
+                    transition={{ duration: 1.5, times: [0, 0.22, 0.5, 0.78, 1], ease: 'linear' }}
                     fill="currentColor"
                     className="text-ok"
                   />
@@ -424,11 +424,11 @@ export function FirewallFlow() {
                   r="4.5"
                   initial={{ cx: 166, cy: 128, opacity: 1 }}
                   animate={{
-                    cx: [166, 268, 256],
-                    cy: [128, 128, 128],
-                    opacity: [1, 1, 0],
+                    cx: [166, 228, 250, 232],
+                    cy: [128, 128, 128, 128],
+                    opacity: [1, 1, 1, 0],
                   }}
-                  transition={{ duration: 1.05, times: [0, 0.58, 1], ease: 'easeOut' }}
+                  transition={{ duration: 1.0, times: [0, 0.45, 0.68, 1], ease: 'linear' }}
                   fill="currentColor"
                   className="text-danger"
                 />
