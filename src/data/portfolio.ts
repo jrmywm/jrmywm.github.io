@@ -162,7 +162,7 @@ export const EXPERIENCE: ExperienceItem[] = [
     id: 'unixecure',
     period: 'Jun 2026 – Present',
     role: 'Cybersecurity Intern (TEEP Program)',
-    org: 'Unixecure',
+    org: 'uniXecure',
     location: 'Taiwan',
     line: 'Deployed Wazuh, Elasticsearch, and ElastAlert telemetry; ran adversary emulation with Atomic Red Team and MITRE Caldera plus 23 HEIS QA cases.',
     tags: ['Wazuh', 'Elasticsearch', 'MITRE Caldera', 'Atomic Red Team'],
