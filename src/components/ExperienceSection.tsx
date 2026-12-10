@@ -1,4 +1,4 @@
-import { EDUCATION, EXPERIENCE, RESEARCH_INTERESTS, SKILLS } from '../data/portfolio';
+import { EDUCATION, EXPERIENCE, RESEARCH_INTERESTS, SKILLS, THESIS } from '../data/portfolio';
 import { Card, Reveal } from './MotionPrimitives';
 
 export function ExperienceSection() {
@@ -85,6 +85,16 @@ export function ExperienceSection() {
           <Reveal delay={0.1}>
             <Card className="h-full p-5">
               <div className="font-mono text-[11px] uppercase tracking-wider text-accent">
+                Current Research
+              </div>
+              <div className="mt-3 rounded-lg border border-line bg-bg p-4">
+                <div className="font-mono text-[10.5px] uppercase tracking-wider text-muted">
+                  {THESIS.status} · {THESIS.org}
+                </div>
+                <h3 className="mt-1.5 text-sm font-semibold leading-snug text-fg">{THESIS.title}</h3>
+                <p className="mt-1.5 text-xs leading-relaxed text-muted">{THESIS.summary}</p>
+              </div>
+              <div className="mt-6 font-mono text-[11px] uppercase tracking-wider text-accent">
                 Research Interests
               </div>
               <div className="mt-3 divide-y divide-line">
