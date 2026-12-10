@@ -226,6 +226,14 @@ export const EDUCATION = {
   ],
 };
 
+export const THESIS = {
+  status: 'Undergraduate thesis · in progress',
+  title: 'Error bounds for alert grouping in concurrent multi-stage cyberattacks',
+  summary:
+    'When several attacks run at once, security tools must decide which alerts belong to the same incident. The thesis measures how much grouping accuracy is achievable at all from the available alert features, what the order of alerts adds, and whether common benchmarks measure grouping fairly.',
+  org: 'Universitas Indonesia',
+};
+
 export const RESEARCH_INTERESTS: { topic: string; detail: string }[] = [
   { topic: 'Logic synthesis & optimization', detail: 'How synthesis tools restructure and map logic, and where learning-based methods can help.' },
   { topic: 'Formal verification', detail: 'Equivalence checking, property checking, and SAT-based reasoning about hardware.' },
