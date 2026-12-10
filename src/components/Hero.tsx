@@ -13,14 +13,23 @@ export function Hero() {
         <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-10">
           {/* Left Column */}
           <div className="lg:col-span-7">
-            <motion.p
+            <motion.div
               initial={{ opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.45, ease: EASE_OUT_EXPO }}
-              className="inline-flex items-center gap-2 rounded-full border border-line bg-surface px-3 py-1 text-xs font-medium text-muted"
+              className="flex items-center gap-4"
             >
-              {PROFILE.label}
-            </motion.p>
+              <img
+                src={PROFILE.photoUrl}
+                alt={`Photo of ${PROFILE.name}`}
+                width={88}
+                height={88}
+                className="h-20 w-20 shrink-0 rounded-full object-cover ring-1 ring-line sm:h-[88px] sm:w-[88px]"
+              />
+              <p className="inline-flex items-center gap-2 rounded-full border border-line bg-surface px-3 py-1 text-xs font-medium text-muted">
+                {PROFILE.label}
+              </p>
+            </motion.div>
 
             <h1 className="mt-4 text-4xl font-semibold tracking-[-0.025em] text-fg sm:text-5xl lg:text-[3.35rem] lg:leading-[1.06]">
               {words.map((word, index) => (
