@@ -70,6 +70,11 @@ export const FLEXMAC = {
   followup: 'Follow-up: score pipeline 5.22 → 4.45 µs (−14.8%) for about 1.5% more area.',
   caveat: 'Pre-layout SKY130 HD typical-corner estimates; no power claims.',
   tags: ['Verilog', 'Yosys', 'ABC', 'OpenSTA', 'SKY130', 'Python'],
+  figures: [
+    { src: '/figures/flexmac-architecture.png', title: 'Architecture', caption: 'Shared INT4/INT8 product unit, classifier datapath, adaptive fallback.' },
+    { src: '/figures/flexmac-waveform.png', title: 'Real simulation', caption: 'One image through the two-lane INT8 engine, from an Icarus trace.' },
+    { src: '/figures/flexmac-verification.png', title: 'Verification flow', caption: 'Python model, SAT/ABC equivalence, gate-level replay, negative controls.' },
+  ],
   repoUrl: 'https://github.com/jrmywm/FlexMAC',
   reportUrl:
     'https://github.com/jrmywm/FlexMAC/blob/main/output/pdf/flexmac_technical_report.pdf',
@@ -85,6 +90,11 @@ export const SOCSHIELD = {
   summary:
     'Enforces four address regions and compares stop-and-program against shadow-bank permission updates during live traffic. The firewall and both update schemes are proven equivalent to an independent policy model by k-induction (unbounded safety proofs), with liveness proven under explicit fairness assumptions. All 47 simulations, proofs, and fault-injection checks run in CI on every push, and 13 deliberately broken designs must fail them.',
   tags: ['SystemVerilog', 'PicoRV32', 'SymbiYosys', 'Yosys'],
+  figures: [
+    { src: '/figures/socshield-architecture.svg', title: 'Architecture', caption: 'PicoRV32 system with the firewall on the DMA memory path.' },
+    { src: '/figures/socshield-update-waveform.svg', title: 'Real simulation', caption: 'Shadow-bank policy update during live DMA traffic.' },
+    { src: '/figures/socshield-verification.png', title: 'Verification flow', caption: 'Policy model, k-induction, liveness, 13 broken designs rejected.' },
+  ],
   repoUrl: 'https://github.com/jrmywm/SoCShield',
   resultsUrl: 'https://github.com/jrmywm/SoCShield/blob/main/docs/integration/results.md',
 };
