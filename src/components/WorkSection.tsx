@@ -10,6 +10,7 @@ import {
 import { Card, Reveal } from './MotionPrimitives';
 import { FlexMACChart } from './FlexMACChart';
 import { FirewallFlow } from './FirewallFlow';
+import { ProjectFigures } from './ProjectFigures';
 import { BB84Lab } from './BB84Lab';
 
 interface WorkSectionProps {
@@ -145,6 +146,7 @@ export function WorkSection({ activeTrack, onTrackChange }: WorkSectionProps) {
                     <FlexMACChart />
                   </div>
                 </div>
+                <ProjectFigures figures={FLEXMAC.figures} />
               </Card>
             </Reveal>
           )}
@@ -209,6 +211,7 @@ export function WorkSection({ activeTrack, onTrackChange }: WorkSectionProps) {
                     <FirewallFlow />
                   </div>
                 </div>
+                <ProjectFigures figures={SOCSHIELD.figures} />
               </Card>
             </Reveal>
           )}
