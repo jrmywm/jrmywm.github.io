@@ -272,12 +272,14 @@ export function FirewallFlow() {
                   : 'text-accent/70'
           }
         />
-        <text x="279" y="114" textAnchor="middle" fill="currentColor" className="text-[12px] font-semibold text-fg">
+        <text x="279" y="96" textAnchor="middle" fill="currentColor" className="text-[12px] font-semibold text-fg">
           Firewall
         </text>
-        <text x="279" y="130" textAnchor="middle" fill="currentColor" className="font-mono text-[9.5px] text-muted">
+        <text x="279" y="110" textAnchor="middle" fill="currentColor" className="font-mono text-[9.5px] text-muted">
           4-region check
         </text>
+        {/* Clear channel through the firewall (y 128): requests are checked here. */}
+        <line x1="230" y1="128" x2="328" y2="128" stroke="currentColor" strokeWidth="1" strokeDasharray="2 3" className="text-muted/40" />
 
         {/* Inner Shadow Bank Indicator */}
         {mode === 'shadow' && (
@@ -326,7 +328,7 @@ export function FirewallFlow() {
           {denyFlash && (
             <motion.text
               x="279"
-              y="174"
+              y="178"
               textAnchor="middle"
               fill="currentColor"
               initial={{ opacity: 0, y: 2 }}
@@ -400,10 +402,10 @@ export function FirewallFlow() {
               />
             ))
           : activePackets.map((pkt) => {
-              // Every request looks the same until it reaches the firewall (box x 228-330).
-              // Dots stay outside the box so they never cover its labels: allowed requests
-              // leave from the right edge toward SRAM; denied ones never reach memory and
-              // return from the left edge to the requester as an error response.
+              // Every request looks the same until it is checked in the firewall's clear
+              // channel (y 128, between the labels and the shadow-bank box). Allowed requests
+              // continue to the SRAM box edge; denied ones never reach memory and return to
+              // the requester as an error response.
               // Every keyframe array has the same length as its `times` array. Dots appear and
               // vanish by radius: framer-motion hands opacity to the Web Animations API, and
               // on these SVG circles the finished value did not stick.
@@ -412,7 +414,7 @@ export function FirewallFlow() {
                 <motion.circle
                   key={`req-${pkt.id}`}
                   initial={{ cx: 166, cy: 128, r: 4.5 }}
-                  animate={{ cx: [166, 226, 226], cy: [128, 128, 128], r: [4.5, 4.5, 0] }}
+                  animate={{ cx: [166, 279, 279], cy: [128, 128, 128], r: [4.5, 4.5, 0] }}
                   transition={{
                     duration: pkt.allowed ? 1.5 : 1.6,
                     times: [0, 0.4, 0.41],
@@ -425,22 +427,22 @@ export function FirewallFlow() {
               const outcome = pkt.allowed ? (
                 <motion.circle
                   key={`ok-${pkt.id}`}
-                  initial={{ cx: 332, cy: 128, r: 0 }}
+                  initial={{ cx: 279, cy: 128, r: 0 }}
                   animate={{
-                    cx: [332, 332, 332, 390, 390],
-                    cy: [128, 128, 128, targetY, targetY],
-                    r: [0, 0, 4.5, 4.5, 0],
+                    cx: [279, 279, 279, 330, 390, 390],
+                    cy: [128, 128, 128, 128, targetY, targetY],
+                    r: [0, 0, 4.5, 4.5, 4.5, 0],
                   }}
-                  transition={{ duration: 1.5, times: [0, 0.41, 0.42, 0.93, 1], ease: 'linear' }}
+                  transition={{ duration: 1.5, times: [0, 0.41, 0.42, 0.62, 0.93, 1], ease: 'linear' }}
                   fill="currentColor"
                   className="text-ok"
                 />
               ) : (
                 <motion.circle
                   key={`err-${pkt.id}`}
-                  initial={{ cx: 226, cy: 128, r: 0 }}
+                  initial={{ cx: 279, cy: 128, r: 0 }}
                   animate={{
-                    cx: [226, 226, 226, 175, 166],
+                    cx: [279, 279, 279, 175, 166],
                     cy: [128, 128, 128, 128, 128],
                     r: [0, 0, 4.5, 4.5, 0],
                   }}
