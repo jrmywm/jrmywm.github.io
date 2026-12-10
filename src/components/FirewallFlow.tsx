@@ -392,7 +392,7 @@ export function FirewallFlow() {
           ? activePackets.map((pkt) => (
               <circle
                 key={pkt.id}
-                cx={pkt.allowed ? 412 : 272}
+                cx={pkt.allowed ? 412 : 210}
                 cy={pkt.allowed ? REGION_Y[pkt.region] : 128}
                 r="4.5"
                 fill="currentColor"
@@ -400,19 +400,22 @@ export function FirewallFlow() {
               />
             ))
           : activePackets.map((pkt) => {
-              // Every request looks the same until the firewall checks it (x 228-330).
-              // Allowed requests continue to SRAM; denied ones never reach memory and
-              // return to the requester as an error response.
+              // Every request looks the same until it reaches the firewall (box x 228-330).
+              // Dots stay outside the box so they never cover its labels: allowed requests
+              // leave from the right edge toward SRAM; denied ones never reach memory and
+              // return from the left edge to the requester as an error response.
+              // Every keyframe array has the same length as its `times` array. Dots appear and
+              // vanish by radius: framer-motion hands opacity to the Web Animations API, and
+              // on these SVG circles the finished value did not stick.
               const targetY = REGION_Y[pkt.region];
               const request = (
                 <motion.circle
                   key={`req-${pkt.id}`}
-                  r="4.5"
-                  initial={{ cx: 166, cy: 128, opacity: 1 }}
-                  animate={{ cx: [166, 279, 279], cy: 128, opacity: [1, 1, 0] }}
+                  initial={{ cx: 166, cy: 128, r: 4.5 }}
+                  animate={{ cx: [166, 226, 226], cy: [128, 128, 128], r: [4.5, 4.5, 0] }}
                   transition={{
                     duration: pkt.allowed ? 1.5 : 1.6,
-                    times: [0, 0.4, 0.42],
+                    times: [0, 0.4, 0.41],
                     ease: 'linear',
                   }}
                   fill="currentColor"
@@ -422,28 +425,26 @@ export function FirewallFlow() {
               const outcome = pkt.allowed ? (
                 <motion.circle
                   key={`ok-${pkt.id}`}
-                  r="4.5"
-                  initial={{ cx: 279, cy: 128, opacity: 0 }}
+                  initial={{ cx: 332, cy: 128, r: 0 }}
                   animate={{
-                    cx: [279, 279, 330, 394, 468],
+                    cx: [332, 332, 332, 390, 390],
                     cy: [128, 128, 128, targetY, targetY],
-                    opacity: [0, 1, 1, 1, 0],
+                    r: [0, 0, 4.5, 4.5, 0],
                   }}
-                  transition={{ duration: 1.5, times: [0, 0.4, 0.55, 0.8, 1], ease: 'linear' }}
+                  transition={{ duration: 1.5, times: [0, 0.41, 0.42, 0.93, 1], ease: 'linear' }}
                   fill="currentColor"
                   className="text-ok"
                 />
               ) : (
                 <motion.circle
                   key={`err-${pkt.id}`}
-                  r="4.5"
-                  initial={{ cx: 279, cy: 128, opacity: 0 }}
+                  initial={{ cx: 226, cy: 128, r: 0 }}
                   animate={{
-                    cx: [279, 279, 175, 166],
-                    cy: 128,
-                    opacity: [0, 1, 1, 0],
+                    cx: [226, 226, 226, 175, 166],
+                    cy: [128, 128, 128, 128, 128],
+                    r: [0, 0, 4.5, 4.5, 0],
                   }}
-                  transition={{ duration: 1.6, times: [0, 0.4, 0.92, 1], ease: 'linear' }}
+                  transition={{ duration: 1.6, times: [0, 0.41, 0.42, 0.92, 1], ease: 'linear' }}
                   fill="currentColor"
                   className="text-danger"
                 />
