@@ -19,4 +19,4 @@ npm run build
 
 ## Résumé PDF
 
-The printable résumé source lives at `resume/resume.html` and exports to `public/Jeremy_Wijanarko_Mulyono_Resume.pdf`.
+The printable CV source lives at `resume/resume.html`. To regenerate `public/Jeremy_Wijanarko_Mulyono_Resume.pdf`, print it with headless Chrome (`google-chrome --headless --no-pdf-header-footer --print-to-pdf=public/Jeremy_Wijanarko_Mulyono_Resume.pdf resume/resume.html`); it uses the Inter font, which must be installed locally.

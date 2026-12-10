@@ -1,259 +1,257 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <title>Jeremy Wijanarko Mulyono - Resume</title>
-    <style>
-      @page {
-        size: A4;
-        margin: 12mm 13mm;
-      }
-      * {
-        box-sizing: border-box;
-      }
-      body {
-        margin: 0;
-        padding: 0;
-        font-family: "Segoe UI", Arial, Helvetica, sans-serif;
-        font-size: 9.2pt;
-        line-height: 1.35;
-        color: #111827;
-      }
-      header {
-        margin-bottom: 8px;
-      }
-      h1 {
-        margin: 0;
-        font-size: 16pt;
-        font-weight: 700;
-        letter-spacing: 0.02em;
-        text-transform: uppercase;
-      }
-      .contact {
-        margin-top: 2px;
-        font-size: 8.8pt;
-        color: #374151;
-      }
-      .contact a {
-        color: #111827;
-        text-decoration: none;
-      }
-      .summary {
-        margin-top: 5px;
-        font-size: 9pt;
-        color: #1f2937;
-      }
-      h2 {
-        margin: 10px 0 5px 0;
-        padding-bottom: 2px;
-        border-bottom: 1.2px solid #111827;
-        font-size: 9.8pt;
-        font-weight: 700;
-        letter-spacing: 0.04em;
-        text-transform: uppercase;
-      }
-      .entry {
-        margin-bottom: 6px;
-        break-inside: avoid;
-      }
-      .row {
-        display: flex;
-        justify-content: space-between;
-        align-items: baseline;
-        gap: 8px;
-      }
-      .org {
-        font-weight: 700;
-        font-size: 9.3pt;
-      }
-      .role {
-        font-style: italic;
-        font-size: 9pt;
-        color: #1f2937;
-      }
-      .meta {
-        font-size: 8.5pt;
-        color: #374151;
-        white-space: nowrap;
-      }
-      ul {
-        margin: 2px 0 0 15px;
-        padding: 0;
-      }
-      li {
-        margin-bottom: 1.5px;
-      }
-      .skills-list {
-        margin: 2px 0 0 15px;
-      }
-      .skills-list li {
-        margin-bottom: 2px;
-      }
-    </style>
-  </head>
-  <body>
-    <header>
-      <h1>JEREMY WIJANARKO MULYONO</h1>
-      <div class="contact">
-        Jeremywmul@gmail.com | <a href="https://github.com/jrmywm">https://github.com/jrmywm</a>
-      </div>
-      <div class="summary">
-        Computer Engineering undergraduate at Universitas Indonesia (GPA: 3.69/4.00) with experience across software engineering, cybersecurity, machine learning evaluation, distributed systems, and RTL hardware verification. Proficient in Python, C/C++, TypeScript, and Verilog/SystemVerilog, focused on building reliable, well-tested engineering systems.
-      </div>
-    </header>
+<head>
+<meta charset="utf-8">
+<title>Jeremy Wijanarko Mulyono - CV</title>
+<style>
+  @page { size: A4; margin: 12mm 14mm 11mm 14mm; }
+  :root {
+    --ink: #1b1f24;
+    --muted: #5b6470;
+    --accent: #1f3a5f;
+    --rule: #c9d1db;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body {
+    margin: 0;
+    font-family: "Inter", "Helvetica Neue", Arial, sans-serif;
+    font-size: 9.4pt;
+    line-height: 1.33;
+    color: var(--ink);
+    font-feature-settings: "tnum" 0, "cv11" 1;
+  }
+  a { color: var(--accent); text-decoration: none; }
 
-    <section>
-      <h2>Education</h2>
-      <div class="entry">
-        <div class="row">
-          <span class="org">Universitas Indonesia | Bachelor of Computer Engineering</span>
-          <span class="meta">Aug 2023 - June 2027 Expected | GPA: 3.69/4.00</span>
-        </div>
-        <ul>
-          <li><strong>Teaching Assistant:</strong> Physics: Mechanics &amp; Heat; Data Analytics Fundamentals; Fundamentals of Electronic Circuits.</li>
-          <li><strong>Relevant Coursework:</strong> Digital Logic Design, Computer Architecture, Electronic Circuits, Data Structures and Algorithms, Machine Learning and Artificial Intelligence.</li>
-        </ul>
-      </div>
-    </section>
+  header { margin-bottom: 6pt; }
+  h1 {
+    font-family: "Inter Display", "Inter", sans-serif;
+    font-weight: 600;
+    font-size: 21pt;
+    letter-spacing: -0.2pt;
+    margin: 0 0 3pt 0;
+    color: var(--ink);
+  }
+  .contact { color: var(--muted); font-size: 9.2pt; }
+  .contact a { color: var(--accent); }
+  .contact .sep { color: var(--rule); margin: 0 6pt; }
+  .interests {
+    margin-top: 6pt;
+    font-size: 9.4pt;
+    color: var(--ink);
+  }
+  .interests b { color: var(--accent); font-weight: 600; margin-right: 4pt; }
 
-    <section>
-      <h2>Experience</h2>
+  section { margin-top: 8pt; }
+  h2 {
+    font-size: 8.4pt;
+    font-weight: 700;
+    letter-spacing: 1.1pt;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin: 0 0 5pt 0;
+    padding-bottom: 2.5pt;
+    border-bottom: 0.7pt solid var(--rule);
+  }
 
-      <div class="entry">
-        <div class="row">
-          <span class="org">uniXecure <span class="role">| Cybersecurity Intern (TEEP Program)</span></span>
-          <span class="meta">Jun 2026 - Present</span>
-        </div>
-        <ul>
-          <li>Executed <strong>23 functional and UI test cases</strong> for the HEIS platform, validating feature behavior, calculation accuracy, usability, and content consistency while documenting defects and edge cases.</li>
-          <li>Deployed and configured security monitoring and log-analysis infrastructure using <strong>Wazuh, Elasticsearch, and ElastAlert</strong>, supporting centralized telemetry collection and automated detection.</li>
-          <li>Analyzed large volumes of security logs and system telemetry to identify anomalous behavior, attack patterns, and potential security events.</li>
-          <li>Conducted <strong>adversary emulation and automated security testing</strong> using Atomic Red Team and MITRE Caldera to evaluate detection capabilities against simulated attack techniques.</li>
-        </ul>
-      </div>
+  .keep { break-inside: avoid; }
+  .entry { margin-bottom: 5pt; break-inside: avoid; }
+  .entry:last-child { margin-bottom: 0; }
+  .head { display: flex; justify-content: space-between; align-items: baseline; gap: 10pt; }
+  .title { font-weight: 600; font-size: 9.9pt; }
+  .title .org { font-weight: 400; color: var(--ink); }
+  .date { color: var(--muted); font-size: 9pt; white-space: nowrap; }
+  .meta { color: var(--muted); font-size: 8.7pt; margin-top: 0.5pt; }
+  .meta a { font-weight: 500; }
 
-      <div class="entry">
-        <div class="row">
-          <span class="org">National Taiwan University of Science and Technology (NTUST) <span class="role">| Research Intern, BMW Lab</span></span>
-          <span class="meta">Jan 2026 - Jun 2026</span>
-        </div>
-        <ul>
-          <li>Designed and developed an <strong>end-to-end network telemetry analysis pipeline</strong> for O-RAN simulations, transforming packet-level and system logs into structured, analysis-ready data.</li>
-          <li>Engineered preprocessing and filtering workflows to process large volumes of network telemetry for automated analysis.</li>
-          <li>Integrated a <strong>locally deployed LLM</strong> to identify anomalous patterns and generate contextual interpretations of network behavior while keeping sensitive telemetry on-device.</li>
-          <li>Built a <strong>Python-based QA workflow</strong> using structured test cases to evaluate model outputs, identify unsupported conclusions, and compare performance across simulated scenarios.</li>
-        </ul>
-      </div>
+  ul { margin: 2pt 0 0 0; padding-left: 11pt; }
+  li { margin: 0 0 1pt 0; padding-left: 1pt; }
+  li, .cert .what, .skills dd { text-align: justify; hyphens: auto; -webkit-hyphens: auto; }
+  li::marker { color: var(--accent); font-size: 8pt; }
 
-      <div class="entry">
-        <div class="row">
-          <span class="org">Bank Central Asia <span class="role">| IT Security Group Intern</span></span>
-          <span class="meta">Jun 2025 - Aug 2025</span>
-        </div>
-        <ul>
-          <li>Automated internal error-logging workflows using Microsoft Power Automate, reducing manual handling and improving consistency of operational records.</li>
-          <li>Developed an internal identity administration application using <strong>TypeScript, React, and Node.js</strong>, implementing frontend and backend functionality.</li>
-          <li>Built <strong>Power BI dashboards</strong> to visualize operational data and monitored SIEM security alerts to support security operations and system integrity.</li>
-        </ul>
-      </div>
+  .skills { display: grid; grid-template-columns: 96pt 1fr; row-gap: 2pt; column-gap: 8pt; }
+  .skills dt { font-weight: 600; color: var(--ink); }
+  .skills dd { margin: 0; }
 
-      <div class="entry">
-        <div class="row">
-          <span class="org">Knowledge Catalyst <span class="role">| Software Development Intern</span></span>
-          <span class="meta">Nov 2024 - Feb 2025</span>
-        </div>
-        <ul>
-          <li>Developed Python backend components for an AI-enabled medical platform, translating document-processing requirements into automated <strong>RAG and OCR workflows</strong>.</li>
-          <li>Built a RAG pipeline integrating document retrieval with LLM-based generation to produce context-grounded responses from medical documents, alongside an OCR certificate extraction pipeline.</li>
-        </ul>
-      </div>
-    </section>
+  .cert { display: flex; justify-content: space-between; gap: 10pt; margin-bottom: 2.5pt; }
+  .cert .what b { font-weight: 600; }
+  .cert .what span { color: var(--muted); }
+</style>
+</head>
+<body>
 
-    <section>
-      <h2>Projects</h2>
+<header>
+  <h1>Jeremy Wijanarko Mulyono</h1>
+  <div class="contact">
+    <a href="mailto:Jeremywmul@gmail.com">Jeremywmul@gmail.com</a><span class="sep">|</span><a href="https://jrmywm.github.io">jrmywm.github.io</a><span class="sep">|</span><a href="https://github.com/jrmywm">github.com/jrmywm</a>
+  </div>
+  <div class="interests"><b>Research interests</b>Formal verification · Logic synthesis · SAT-based reasoning · Arithmetic circuit verification · Machine learning for EDA</div>
+</header>
 
-      <div class="entry">
-        <div class="row">
-          <span class="org">FlexMAC: Precision-Configurable Arithmetic for Quantized AI <span class="role">| Verilog, Yosys, OpenSTA, SKY130, Python</span></span>
-          <span class="meta">2026</span>
-        </div>
-        <ul>
-          <li>Implemented and verified adaptive INT4/INT8 and parallel two-lane INT8 inference datapaths in Verilog against a Python oracle, passing <strong>131,072 exhaustive product vectors</strong> and 172 framed stream tests.</li>
-          <li>Mapped designs to SKY130 HD standard cells with Yosys and OpenSTA across 359 calibration images, proving two-lane INT8 outperformed the adaptive engine on both area (<strong>30,006 vs 167,946 um^2</strong>) and latency (<strong>5.22 vs 6.95 us</strong>), and reduced latency further to <strong>4.448 us (-14.8%)</strong> via score-pipeline separation.</li>
-        </ul>
-      </div>
+<section>
+  <div class="keep"><h2>Education</h2>
+  <div class="entry">
+    <div class="head">
+      <div class="title">Universitas Indonesia<span class="org">, B.Eng. in Computer Engineering</span></div>
+      <div class="date">Aug 2023 – Jun 2027 (expected)</div>
+    </div>
+    <div class="meta">GPA 3.69 / 4.00</div>
+    <ul>
+      <li>Relevant coursework: Digital Logic Design, Computer Architecture, Electronic Circuits, Data Structures and Algorithms, Machine Learning and Artificial Intelligence.</li>
+      <li>Teaching assistant for Fundamentals of Electronic Circuits, Physics: Mechanics &amp; Heat, and Data Analytics Fundamentals.</li>
+    </ul>
+  </div></div>
+</section>
 
-      <div class="entry">
-        <div class="row">
-          <span class="org">SoCShield: Formally Verified Hardware Firewall on RISC-V <span class="role">| SystemVerilog, PicoRV32, SymbiYosys, Yosys</span></span>
-          <span class="meta">2026</span>
-        </div>
-        <ul>
-          <li>Built a SystemVerilog hardware memory firewall on the sole memory path of an untrusted DMA-like peripheral integrated with a <strong>PicoRV32 RV32I CPU</strong> and shared SRAM arbitration, enforcing 4 address regions.</li>
-          <li>Compared stop-and-program vs inactive shadow-bank permission updates and verified safety assertions with <strong>SymbiYosys formal proofs</strong>, VCD handshake auditing, and 4 fault-injected RTL mutations.</li>
-        </ul>
-      </div>
+<section>
+  <div class="keep"><h2>Verification and synthesis projects</h2>
+  <div class="entry">
+    <div class="head">
+      <div class="title">FlexMAC<span class="org">: precision-configurable arithmetic for quantized AI</span></div>
+      <div class="date">2026</div>
+    </div>
+    <div class="meta">Verilog · Yosys · ABC · OpenSTA · SKY130 · Python · <a href="https://github.com/jrmywm/FlexMAC">repo</a> · <a href="https://github.com/jrmywm/FlexMAC/blob/main/output/pdf/flexmac_technical_report.pdf">technical report</a></div>
+    <ul>
+      <li>Designed a shared partial-product unit that computes one signed INT8 product or the sum of two signed INT4 products per cycle, a streaming accumulator, a 10-class digit classifier at both precisions, and an adaptive engine that falls back to INT8 when INT4 is not safe.</li>
+      <li>Verified the arithmetic exhaustively against an independent Python model (131,072 product vectors) and all 14,400 class scores in CI; every testbench must also reject a deliberately broken design.</li>
+      <li>Proved the product unit equivalent to a reference multiplier in both modes with Yosys SAT and ABC combinational equivalence checking. Scaled to 12-bit operands, both methods timed out at 300 s, the known hardness of multiplier equivalence for plain SAT.</li>
+      <li>Synthesized every variant to the SKY130 HD library with Yosys and timed it with OpenSTA: a plain two-lane INT8 design (30,006 µm², 5.22 µs per image at its 13.6 ns clock) beat the adaptive design (about 167,000 µm²), INT4 missed the accuracy budget (341/360 vs 345/360), and no variant met the 10 ns target.</li>
+      <li>Added a score pipeline that cut latency by 14.8% for 1.5% more area, and wrote up the study as an IEEE-format technical report.</li>
+    </ul>
+  </div></div>
+  <div class="entry">
+    <div class="head">
+      <div class="title">SoCShield<span class="org">: hardware firewall for an untrusted DMA peripheral</span></div>
+      <div class="date">2026</div>
+    </div>
+    <div class="meta">SystemVerilog · SymbiYosys · Yosys · PicoRV32 · <a href="https://github.com/jrmywm/SoCShield">repo</a></div>
+    <ul>
+      <li>Built a PicoRV32 RISC-V system running compiled firmware, with a firewall on an untrusted DMA peripheral's only memory path that enforces four address regions and supports two live policy-update schemes: stop-and-program and inactive-bank switching.</li>
+      <li>Proved the firewall and both update schemes equivalent to an independent policy model by k-induction in SymbiYosys (unbounded safety proofs); injected faults such as a missing word-end check are caught.</li>
+      <li>Proved liveness under explicit fairness assumptions: every accepted request eventually gets its response and every update drain finishes; designs that can deadlock fail the same proofs.</li>
+      <li>Runs all 47 simulations, proofs and fault-injection checks in GitHub Actions on every push, with a pinned, checksummed toolchain.</li>
+    </ul>
+  </div>
+</section>
 
-      <div class="entry">
-        <div class="row">
-          <span class="org">EvalForge: LLM Evaluation &amp; Release Assurance Platform <span class="role">| Python 3.13, FastAPI, React 19, Pydantic, SQLite</span></span>
-          <span class="meta">2026</span>
-        </div>
-        <ul>
-          <li>Built an LLM evaluation and release-gating workbench backed by <strong>150+ automated tests</strong> and <strong>6 immutable offline replay artifacts</strong> across a versioned 20-case dataset.</li>
-          <li>Designed explicit quality gates that blocked a candidate despite improving field accuracy from <strong>90.0% to 96.7%</strong>, identifying 2 newly failing critical cases concealed by aggregate metrics.</li>
-        </ul>
-      </div>
+<section>
+  <div class="keep"><h2>Research experience</h2>
+  <div class="entry">
+    <div class="head">
+      <div class="title">Research intern<span class="org">, Broadband Multimedia Wireless Lab, NTUST, Taipei</span></div>
+      <div class="date">Jan – Jun 2026</div>
+    </div>
+    <ul>
+      <li>Built an end-to-end telemetry pipeline that extracts packet-level and system logs from simulated O-RAN traffic and filters them into structured, context-rich inputs for automated analysis.</li>
+      <li>Ran a locally deployed Ministral 3 3B model fully on-device to flag anomalous network behavior and explain it, without sending telemetry to external cloud APIs.</li>
+      <li>Built a Python QA workflow with structured JSON test cases that validates model outputs, categorizes false or unsupported conclusions, and compares results across simulated O-RAN scenarios.</li>
+    </ul>
+  </div></div>
+  <div class="entry">
+    <div class="head">
+      <div class="title">Computer vision lead<span class="org">, CGBIO research collaboration, Universitas Indonesia</span></div>
+      <div class="date">2025</div>
+    </div>
+    <ul>
+      <li>Led a 3-person team that built a YOLO and PyTorch detector for dust and foreign particles in syringe images, coordinating with the robotics team.</li>
+      <li>Collected and annotated a dataset of 100+ images, and improved the model by analyzing missed detections and false positives.</li>
+    </ul>
+  </div>
+</section>
 
-      <div class="entry">
-        <div class="row">
-          <span class="org">NetPro: Multi-Service Network Monitoring Platform <span class="role">| C, Kafka, Distributed Systems, Networking</span></span>
-          <span class="meta">2026</span>
-        </div>
-        <ul>
-          <li>Led a <strong>5-member engineering team</strong> integrating a six-component distributed telemetry pipeline from packet processing and Kafka event delivery to backend analysis and visualization.</li>
-        </ul>
-      </div>
+<section>
+  <div class="keep"><h2>Internships</h2>
+  <div class="entry">
+    <div class="head">
+      <div class="title">Cybersecurity intern<span class="org">, Unixecure (TEEP program)</span></div>
+      <div class="date">Jun 2026 – present</div>
+    </div>
+    <ul>
+      <li>Configured centralized logging and automated alerting for the LUCAS security testing lab with Wazuh, Elasticsearch and ElastAlert 2, and investigated endpoint and network telemetry in Grafana.</li>
+      <li>Extended Windows telemetry to Sysmon and Task Scheduler events; diagnosed a Winlogbeat forwarding failure and verified the fix by matching test event IDs to indexed Elasticsearch records.</li>
+      <li>Assessed detection coverage with Atomic Red Team and MITRE Caldera simulations, correlating Windows event logs with Suricata network records to reconstruct each test and document what the monitoring stack captured.</li>
+    </ul>
+  </div></div>
+  <div class="entry">
+    <div class="head">
+      <div class="title">IT security group intern<span class="org">, Bank Central Asia</span></div>
+      <div class="date">Jun – Aug 2025</div>
+    </div>
+    <ul>
+      <li>Built the frontend and backend of an internal identity-administration application in TypeScript, React and Node.js.</li>
+      <li>Automated error-logging workflows with Microsoft Power Automate and built Power BI dashboards for operational monitoring.</li>
+      <li>Monitored and triaged SIEM security alerts for the IT security group.</li>
+    </ul>
+  </div>
+  <div class="entry">
+    <div class="head">
+      <div class="title">Software development intern<span class="org">, Knowledge Catalyst</span></div>
+      <div class="date">Nov 2024 – Feb 2025</div>
+    </div>
+    <ul>
+      <li>Built Python backend components for an AI medical platform: a retrieval-augmented generation (RAG) pipeline that grounds LLM answers in medical documents, and an OCR pipeline that turns certificate scans into structured data for downstream workflows.</li>
+    </ul>
+  </div>
+</section>
 
-      <div class="entry">
-        <div class="row">
-          <span class="org">Pipeline Audit: CI/CD SAST Scanner <span class="role">| Python, YAML, SARIF</span></span>
-          <span class="meta">2026</span>
-        </div>
-        <ul>
-          <li>Built a static analysis (SAST) scanner with 8 built-in rules and an externalized YAML rules engine for GitHub Actions workflows and Dockerfiles, exporting Markdown, JSON, and SARIF 2.1.0 reports.</li>
-        </ul>
-      </div>
+<section>
+  <div class="keep"><h2>Selected software projects</h2>
+  <div class="entry">
+    <div class="head">
+      <div class="title">EvalForge<span class="org">: LLM evaluation and release-gating platform</span></div>
+      <div class="date">2026</div>
+    </div>
+    <div class="meta">Python · FastAPI · React · Pydantic · SQLite · <a href="https://github.com/jrmywm/evalforge">repo</a></div>
+    <ul>
+      <li>Gates model releases on schema validity, field accuracy, regressions and P95 latency over a versioned dataset; its gates blocked a candidate that raised field accuracy from 90.0% to 96.7% but introduced 2 new failures on critical cases.</li>
+      <li>Replays every evaluation offline from immutable evidence files; backed by 150+ automated tests.</li>
+    </ul>
+  </div></div>
+  <div class="entry">
+    <div class="head">
+      <div class="title">NetPro<span class="org">: multi-service network monitoring platform</span></div>
+      <div class="date">2026</div>
+    </div>
+    <div class="meta">C · Kafka · distributed systems · Universitas Indonesia</div>
+    <ul>
+      <li>Led a 5-person team integrating six standalone components (packet generator, network packet broker, Kafka broker, policy server, backend and frontend) into one distributed monitoring platform.</li>
+      <li>Owned cross-component integration and debugging across network interfaces, service endpoints, Kafka topics, message schemas and runtime configuration, and validated the telemetry pipeline end to end.</li>
+    </ul>
+  </div>
+  <div class="entry">
+    <div class="head">
+      <div class="title">Pipeline Audit<span class="org">: static analysis scanner for CI/CD configurations</span></div>
+      <div class="date">2026</div>
+    </div>
+    <div class="meta">Python · YAML · SARIF</div>
+    <ul>
+      <li>Built a static analyzer that flags security misconfigurations and insecure patterns in GitHub Actions workflows and Dockerfiles, driven by an extensible YAML rules engine with SARIF output for code-scanning tools.</li>
+    </ul>
+  </div>
+</section>
 
-      <div class="entry">
-        <div class="row">
-          <span class="org">CGBIO - Universitas Indonesia: Computer Vision Collaboration <span class="role">| PyTorch, YOLO, OpenCV</span></span>
-          <span class="meta">2025</span>
-        </div>
-        <ul>
-          <li>Curated 100+ manually annotated syringe images and trained an end-to-end YOLO/PyTorch particle-detection pipeline with a <strong>3-person computer vision team</strong> for robotic manipulation.</li>
-        </ul>
-      </div>
-    </section>
+<section>
+  <h2>Skills</h2>
+  <dl class="skills">
+    <dt>Hardware and EDA</dt><dd>Verilog, SystemVerilog, VHDL; Icarus Verilog, Yosys, OpenSTA, SymbiYosys, OSS CAD Suite; SKY130 standard cells; RISC-V (PicoRV32)</dd>
+    <dt>Programming</dt><dd>C, C++, Python, Go, Rust, Java, TypeScript, MATLAB, SQL</dd>
+    <dt>Machine learning</dt><dd>PyTorch, TensorFlow, scikit-learn, Hugging Face, OpenCV; model training, evaluation and failure analysis</dd>
+    <dt>Systems</dt><dd>Linux, Git, GitHub Actions CI, Docker, Kubernetes, Kafka, FastAPI, PostgreSQL</dd>
+    <dt>Languages</dt><dd>Indonesian (native), English (TOEFL ITP 667), German (C1)</dd>
+  </dl>
+</section>
 
-    <section>
-      <h2>Core Skills</h2>
-      <ul class="skills-list">
-        <li><strong>Programming &amp; Hardware:</strong> Python, C, C++, Java, JavaScript, TypeScript, Go, Rust, MATLAB, Verilog, SystemVerilog, VHDL.</li>
-        <li><strong>Machine Learning &amp; AI:</strong> Model evaluation, LLM evaluation, computer vision, object detection, anomaly detection; PyTorch, TensorFlow, scikit-learn, YOLO, OpenCV, Hugging Face.</li>
-        <li><strong>Systems, EDA &amp; Backend:</strong> Linux, Git, Docker, Kubernetes, FastAPI, React, REST APIs, Kafka, PostgreSQL, SQLite, Yosys, OpenSTA, SymbiYosys.</li>
-        <li><strong>Security &amp; Data:</strong> Wazuh, Elasticsearch, ElastAlert, MITRE Caldera, Atomic Red Team, Wireshark, SIEM, SAST/SARIF, RAG, OCR, LangChain, Power BI.</li>
-        <li><strong>Languages:</strong> Indonesian (Native), English (TOEFL ITP 667), German (C1).</li>
-      </ul>
-    </section>
+<section>
+  <h2>Certifications</h2>
+  <div class="cert">
+    <div class="what"><b>IBM AI Engineering Professional Certificate</b> <span>· Coursera, 13 courses: machine learning, deep learning with PyTorch and Keras, transformers and LLM fine-tuning, RAG</span></div>
+    <div class="date"><a href="https://coursera.org/verify/professional-cert/J15O32U06FC5">verify</a></div>
+  </div>
+  <div class="cert">
+    <div class="what"><b>IBM Cybersecurity Analyst Professional Certificate</b> <span>· Coursera, 14 courses: network and OS security, threat hunting, cryptography, incident response and digital forensics</span></div>
+    <div class="date"><a href="https://coursera.org/verify/professional-cert/1I09KOGS8T7H">verify</a></div>
+  </div>
+</section>
 
-    <section>
-      <h2>Leadership &amp; Activities</h2>
-      <ul class="skills-list">
-        <li><strong>KMKI Aachen: Coordinator (2020 - 2022)</strong> - Led an 8-member team coordinating community events with KHG and KAAD.</li>
-        <li><strong>PPI Aachen: Education &amp; Research (2021 - 2022)</strong> - Collaborated in a 3-member team to plan and deliver 4 educational seminars and webinars.</li>
-        <li><strong>KMKI Nord: Seminar Coordinator (2022)</strong> - Coordinated a 12-member organizing team for a three-day seminar for 45 participants across Northern Germany.</li>
-      </ul>
-    </section>
-  </body>
+</body>
 </html>

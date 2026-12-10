@@ -27,13 +27,6 @@ export interface ExperienceItem {
   tags: string[];
 }
 
-export interface LeadershipItem {
-  org: string;
-  role: string;
-  period: string;
-  detail: string;
-}
-
 export interface SkillDomain {
   domain: string;
   summary: string;
@@ -46,7 +39,7 @@ export const PROFILE = {
   handle: 'jrmywm',
   label: 'Computer Engineering · Universitas Indonesia',
   tagline: 'I design and verify hardware and software systems, and report what the numbers actually say.',
-  bio: 'Computer Engineering undergraduate (GPA 3.69/4.00) working across RTL design, formal verification, LLM evaluation, and security. Currently a Cybersecurity Intern in Taiwan (TEEP), previously a Research Intern at NTUST BMW Lab.',
+  bio: 'Computer Engineering undergraduate (GPA 3.69/4.00) working on RTL design, formal verification, and logic synthesis, with experience in LLM evaluation and security. Interested in graduate research in electronic design automation. Currently a Cybersecurity Intern in Taiwan (TEEP), previously a Research Intern at NTUST BMW Lab.',
   email: 'Jeremywmul@gmail.com',
   githubUrl: 'https://github.com/jrmywm',
   resumeUrl: '/Jeremy_Wijanarko_Mulyono_Resume.pdf',
@@ -55,7 +48,7 @@ export const PROFILE = {
 export const HIGHLIGHTS = [
   { value: '3.69 / 4.00', label: 'UI Computer Engineering GPA' },
   { value: '4 Internships', label: 'Taiwan & Indonesia' },
-  { value: 'SKY130 + Formal', label: 'Verified Verilog & SystemVerilog' },
+  { value: 'Formal proofs in CI', label: 'Equivalence, safety & liveness' },
   { value: '150+ Tests', label: 'LLM Release Gates & CI SAST' },
 ];
 
@@ -65,9 +58,9 @@ export const FLEXMAC = {
   title: 'FlexMAC',
   tracks: ['Hardware', 'Systems & AI'] as Exclude<TrackFilter, 'All'>[],
   result:
-    'Plain two-lane INT8 beat my adaptive INT4/INT8 design: 5.6× smaller and faster. I published the negative result.',
+    'Plain two-lane INT8 beat my adaptive INT4/INT8 design: 5.6× smaller and 25% faster. I published the negative result.',
   summary:
-    'Verilog study of precision-configurable arithmetic for quantized AI inference, evaluated under a pinned SKY130 HD / OpenSTA standard-cell flow across 359 calibration images.',
+    'Verilog study of precision-configurable arithmetic for quantized AI inference, evaluated under a pinned SKY130 HD / OpenSTA standard-cell flow across 359 calibration images. The shared product unit is proven equivalent to a reference multiplier in both modes with Yosys SAT and ABC combinational equivalence checking.',
   designs: [
     { id: 'single-int8', label: 'Single-lane INT8', areaUm2: 26358, latencyUs: 8.28 },
     { id: 'two-int8', label: 'Two-lane INT8', areaUm2: 30006, latencyUs: 5.22, best: true },
@@ -76,7 +69,7 @@ export const FLEXMAC = {
   ] satisfies FlexmacDesign[],
   followup: 'Follow-up: score pipeline 5.22 → 4.45 µs (−14.8%) for about 1.5% more area.',
   caveat: 'Pre-layout SKY130 HD typical-corner estimates; no power claims.',
-  tags: ['Verilog', 'Yosys', 'OpenSTA', 'SKY130', 'Python'],
+  tags: ['Verilog', 'Yosys', 'ABC', 'OpenSTA', 'SKY130', 'Python'],
   repoUrl: 'https://github.com/jrmywm/FlexMAC',
   reportUrl:
     'https://github.com/jrmywm/FlexMAC/blob/main/output/pdf/flexmac_technical_report.pdf',
@@ -90,7 +83,7 @@ export const SOCSHIELD = {
   result:
     'A SystemVerilog memory firewall sitting between an untrusted DMA peripheral and shared SRAM on a PicoRV32 RISC-V system.',
   summary:
-    'Enforces four address regions and compares stop-and-program against shadow-bank permission updates during live traffic. Verified with SymbiYosys formal proofs, bounded checks, and four fault-injected RTL mutations.',
+    'Enforces four address regions and compares stop-and-program against shadow-bank permission updates during live traffic. The firewall and both update schemes are proven equivalent to an independent policy model by k-induction (unbounded safety proofs), with liveness proven under explicit fairness assumptions. All 47 simulations, proofs, and fault-injection checks run in CI on every push, and 13 deliberately broken designs must fail them.',
   tags: ['SystemVerilog', 'PicoRV32', 'SymbiYosys', 'Yosys'],
   repoUrl: 'https://github.com/jrmywm/SoCShield',
   resultsUrl: 'https://github.com/jrmywm/SoCShield/blob/main/docs/integration/results.md',
@@ -222,32 +215,18 @@ export const EDUCATION = {
   ],
 };
 
-export const LEADERSHIP: LeadershipItem[] = [
-  {
-    org: 'KMKI Aachen',
-    role: 'Coordinator',
-    period: '2020 – 2022',
-    detail: 'Led an 8-member team coordinating community events with KHG and KAAD.',
-  },
-  {
-    org: 'KMKI Nord',
-    role: 'Seminar Coordinator',
-    period: '2022',
-    detail: 'Coordinated a 12-member team delivering a 3-day seminar for 45 participants across Northern Germany.',
-  },
-  {
-    org: 'PPI Aachen',
-    role: 'Education & Research',
-    period: '2021 – 2022',
-    detail: 'Collaborated in a 3-member team to plan and deliver 4 educational seminars and webinars.',
-  },
+export const RESEARCH_INTERESTS: { topic: string; detail: string }[] = [
+  { topic: 'Logic synthesis & optimization', detail: 'How synthesis tools restructure and map logic, and where learning-based methods can help.' },
+  { topic: 'Formal verification', detail: 'Equivalence checking, property checking, and SAT-based reasoning about hardware.' },
+  { topic: 'Timing & physical design', detail: 'Timing analysis and optimization in standard-cell flows.' },
+  { topic: 'Machine learning for EDA', detail: 'Applying ML to design automation problems, building on my ML and evaluation work.' },
 ];
 
 export const SKILLS: SkillDomain[] = [
   {
     domain: 'Hardware & EDA',
     summary: 'RTL design, synthesis, and formal proofs',
-    items: ['Verilog', 'SystemVerilog', 'VHDL', 'Yosys', 'OpenSTA', 'SymbiYosys', 'PicoRV32'],
+    items: ['Verilog', 'SystemVerilog', 'VHDL', 'Yosys', 'ABC', 'SymbiYosys', 'OpenSTA', 'SKY130', 'PicoRV32'],
   },
   {
     domain: 'AI & Data',
