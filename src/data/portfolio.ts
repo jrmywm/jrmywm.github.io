@@ -43,6 +43,7 @@ export const PROFILE = {
   email: 'Jeremywmul@gmail.com',
   githubUrl: 'https://github.com/jrmywm',
   resumeUrl: '/Jeremy_Wijanarko_Mulyono_Resume.pdf',
+  photoUrl: '/avatar.jpg',
 };
 
 export const HIGHLIGHTS = [
