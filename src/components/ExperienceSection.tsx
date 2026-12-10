@@ -1,4 +1,4 @@
-import { EDUCATION, EXPERIENCE, LEADERSHIP, SKILLS } from '../data/portfolio';
+import { EDUCATION, EXPERIENCE, RESEARCH_INTERESTS, SKILLS } from '../data/portfolio';
 import { Card, Reveal } from './MotionPrimitives';
 
 export function ExperienceSection() {
@@ -49,7 +49,7 @@ export function ExperienceSection() {
           ))}
         </div>
 
-        {/* Education & Leadership */}
+        {/* Education & Research interests */}
         <div className="mt-10 grid gap-5 lg:grid-cols-2">
           <Reveal delay={0.05}>
             <Card className="h-full p-5">
@@ -85,17 +85,12 @@ export function ExperienceSection() {
           <Reveal delay={0.1}>
             <Card className="h-full p-5">
               <div className="font-mono text-[11px] uppercase tracking-wider text-accent">
-                Leadership &amp; Community
+                Research Interests
               </div>
               <div className="mt-3 divide-y divide-line">
-                {LEADERSHIP.map((item) => (
-                  <div key={item.org} className="py-3 first:pt-0 last:pb-0">
-                    <div className="flex items-baseline justify-between gap-2">
-                      <span className="text-xs font-semibold text-fg">
-                        {item.org} · {item.role}
-                      </span>
-                      <span className="font-mono text-[11px] text-muted">{item.period}</span>
-                    </div>
+                {RESEARCH_INTERESTS.map((item) => (
+                  <div key={item.topic} className="py-3 first:pt-0 last:pb-0">
+                    <span className="text-xs font-semibold text-fg">{item.topic}</span>
                     <p className="mt-1 text-xs leading-relaxed text-muted">{item.detail}</p>
                   </div>
                 ))}
