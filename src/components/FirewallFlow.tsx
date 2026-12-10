@@ -400,44 +400,60 @@ export function FirewallFlow() {
               />
             ))
           : activePackets.map((pkt) => {
+              // Every request looks the same until the firewall checks it (x 228-330).
+              // Allowed requests continue to SRAM; denied ones never reach memory and
+              // return to the requester as an error response.
               const targetY = REGION_Y[pkt.region];
-              if (pkt.allowed) {
-                return (
-                  <motion.circle
-                    key={pkt.id}
-                    r="4.5"
-                    initial={{ cx: 166, cy: 128, opacity: 1 }}
-                    animate={{
-                      cx: [166, 228, 330, 394, 468],
-                      cy: [128, 128, 128, targetY, targetY],
-                      opacity: [1, 1, 1, 1, 0],
-                    }}
-                    transition={{ duration: 1.5, times: [0, 0.22, 0.5, 0.78, 1], ease: 'linear' }}
-                    fill="currentColor"
-                    className="text-ok"
-                  />
-                );
-              }
-              return (
+              const request = (
                 <motion.circle
-                  key={pkt.id}
+                  key={`req-${pkt.id}`}
                   r="4.5"
                   initial={{ cx: 166, cy: 128, opacity: 1 }}
-                  animate={{
-                    cx: [166, 228, 250, 232],
-                    cy: [128, 128, 128, 128],
-                    opacity: [1, 1, 1, 0],
+                  animate={{ cx: [166, 279, 279], cy: 128, opacity: [1, 1, 0] }}
+                  transition={{
+                    duration: pkt.allowed ? 1.5 : 1.6,
+                    times: [0, 0.4, 0.42],
+                    ease: 'linear',
                   }}
-                  transition={{ duration: 1.0, times: [0, 0.45, 0.68, 1], ease: 'linear' }}
+                  fill="currentColor"
+                  className="text-muted"
+                />
+              );
+              const outcome = pkt.allowed ? (
+                <motion.circle
+                  key={`ok-${pkt.id}`}
+                  r="4.5"
+                  initial={{ cx: 279, cy: 128, opacity: 0 }}
+                  animate={{
+                    cx: [279, 279, 330, 394, 468],
+                    cy: [128, 128, 128, targetY, targetY],
+                    opacity: [0, 1, 1, 1, 0],
+                  }}
+                  transition={{ duration: 1.5, times: [0, 0.4, 0.55, 0.8, 1], ease: 'linear' }}
+                  fill="currentColor"
+                  className="text-ok"
+                />
+              ) : (
+                <motion.circle
+                  key={`err-${pkt.id}`}
+                  r="4.5"
+                  initial={{ cx: 279, cy: 128, opacity: 0 }}
+                  animate={{
+                    cx: [279, 279, 175, 166],
+                    cy: 128,
+                    opacity: [0, 1, 1, 0],
+                  }}
+                  transition={{ duration: 1.6, times: [0, 0.4, 0.92, 1], ease: 'linear' }}
                   fill="currentColor"
                   className="text-danger"
                 />
               );
+              return [request, outcome];
             })}
       </svg>
 
       <div className="mt-2 flex items-center justify-between text-[11px] text-muted">
-        <span>Illustrative animation of the verified design.</span>
+        <span>Illustrative animation. Denied requests never reach SRAM; the DMA gets an error response.</span>
         <span className="font-mono text-[10px]">
           {mode === 'stop' ? 'SHADOW=0' : 'SHADOW=1'}
         </span>
