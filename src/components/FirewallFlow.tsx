@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { Fragment, useCallback, useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useInView, useReducedMotion } from 'framer-motion';
 import { RefreshCw } from 'lucide-react';
 
@@ -448,7 +448,14 @@ export function FirewallFlow() {
                   className="text-danger"
                 />
               );
-              return [request, outcome];
+              // One keyed fragment per packet. A bare array would be keyed by its index,
+              // so dropping the oldest packet would remount and restart every animation.
+              return (
+                <Fragment key={pkt.id}>
+                  {request}
+                  {outcome}
+                </Fragment>
+              );
             })}
       </svg>
 
